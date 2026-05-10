@@ -21,7 +21,9 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var index_exports = {};
 __export(index_exports, {
   Button: () => Button,
-  Card: () => Card
+  Card: () => Card,
+  ProductCard: () => ProductCard,
+  ToastButton: () => ToastButton
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -265,8 +267,131 @@ var Card = (0, import_react2.forwardRef)(
   }
 );
 Card.displayName = "Card";
+
+// src/components/ToastButton/ToastButton.tsx
+var import_react3 = require("react");
+var import_jsx_runtime3 = require("react/jsx-runtime");
+var ToastButton = ({ text = "Show Toast", onClick }) => {
+  const [isActive, setIsActive] = (0, import_react3.useState)(false);
+  const handleClick = () => {
+    setIsActive(true);
+    setTimeout(() => setIsActive(false), 2e3);
+    if (onClick) onClick();
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: {
+    position: "relative",
+    width: "fit-content"
+  }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      "button",
+      {
+        onClick: handleClick,
+        style: {
+          padding: "12px 24px",
+          backgroundColor: "#6366f1",
+          color: "#ffffff",
+          border: "none",
+          borderRadius: "12px",
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          fontSize: "16px",
+          fontWeight: "500",
+          cursor: "pointer",
+          transition: "all 0.25s ease",
+          transform: isActive ? "translateY(-4px) scale(1.01)" : "none",
+          boxShadow: isActive ? "0 10px 40px rgba(0,0,0,0.4)" : "0 4px 20px rgba(0,0,0,0.3)"
+        },
+        children: text
+      }
+    ),
+    isActive && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: {
+      position: "absolute",
+      top: "60px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      padding: "12px 24px",
+      backgroundColor: "#1e293b",
+      color: "#ffffff",
+      borderRadius: "12px",
+      fontFamily: "system-ui, -apple-system, sans-serif",
+      fontSize: "14px",
+      fontWeight: "400",
+      boxShadow: "0 4px 20px rgba(0,0,0,0.3)"
+    }, children: "Message Sent!" })
+  ] });
+};
+
+// src/components/ProductCard/ProductCard.tsx
+var import_react4 = require("react");
+var import_jsx_runtime4 = require("react/jsx-runtime");
+var ProductCard = ({ title = "Product Title", description = "This is a sample product description.", price = 49.99, image = "https://via.placeholder.com/300", onClick }) => {
+  const [isHovered, setIsHovered] = (0, import_react4.useState)(false);
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    "div",
+    {
+      style: {
+        width: "300px",
+        borderRadius: "20px",
+        backgroundColor: "#1e293b",
+        border: "1px solid rgba(255,255,255,0.08)",
+        boxShadow: isHovered ? "0 20px 50px rgba(0,0,0,0.5)" : "0 10px 40px rgba(0,0,0,0.4)",
+        overflow: "hidden",
+        transition: "all 0.25s ease",
+        transform: isHovered ? "translateY(-4px) scale(1.01)" : "translateY(0) scale(1)",
+        cursor: "pointer"
+      },
+      onMouseEnter: () => setIsHovered(true),
+      onMouseLeave: () => setIsHovered(false),
+      onClick,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "img",
+          {
+            src: image,
+            alt: title,
+            style: {
+              width: "100%",
+              height: "200px",
+              objectFit: "cover",
+              borderBottom: "1px solid rgba(255,255,255,0.08)"
+            }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { padding: "16px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { style: { margin: "0", color: "#f8fafc", fontSize: "20px", fontWeight: "600" }, children: title }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { style: { margin: "8px 0", color: "#94a3b8", fontSize: "14px" }, children: description }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { style: { color: "#6366f1", fontSize: "18px", fontWeight: "700" }, children: [
+              "$",
+              price.toFixed(2)
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                style: {
+                  backgroundColor: "#6366f1",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "10px",
+                  padding: "8px 16px",
+                  fontSize: "14px",
+                  cursor: "pointer",
+                  transition: "all 0.25s ease"
+                },
+                onMouseEnter: (e) => e.currentTarget.style.backgroundColor = "#7c3aed",
+                onMouseLeave: (e) => e.currentTarget.style.backgroundColor = "#6366f1",
+                children: "Add to Cart"
+              }
+            )
+          ] })
+        ] })
+      ]
+    }
+  );
+};
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   Button,
-  Card
+  Card,
+  ProductCard,
+  ToastButton
 });

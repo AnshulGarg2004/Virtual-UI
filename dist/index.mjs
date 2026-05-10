@@ -238,7 +238,130 @@ var Card = forwardRef2(
   }
 );
 Card.displayName = "Card";
+
+// src/components/ToastButton/ToastButton.tsx
+import { useState } from "react";
+import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+var ToastButton = ({ text = "Show Toast", onClick }) => {
+  const [isActive, setIsActive] = useState(false);
+  const handleClick = () => {
+    setIsActive(true);
+    setTimeout(() => setIsActive(false), 2e3);
+    if (onClick) onClick();
+  };
+  return /* @__PURE__ */ jsxs3("div", { style: {
+    position: "relative",
+    width: "fit-content"
+  }, children: [
+    /* @__PURE__ */ jsx3(
+      "button",
+      {
+        onClick: handleClick,
+        style: {
+          padding: "12px 24px",
+          backgroundColor: "#6366f1",
+          color: "#ffffff",
+          border: "none",
+          borderRadius: "12px",
+          fontFamily: "system-ui, -apple-system, sans-serif",
+          fontSize: "16px",
+          fontWeight: "500",
+          cursor: "pointer",
+          transition: "all 0.25s ease",
+          transform: isActive ? "translateY(-4px) scale(1.01)" : "none",
+          boxShadow: isActive ? "0 10px 40px rgba(0,0,0,0.4)" : "0 4px 20px rgba(0,0,0,0.3)"
+        },
+        children: text
+      }
+    ),
+    isActive && /* @__PURE__ */ jsx3("div", { style: {
+      position: "absolute",
+      top: "60px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      padding: "12px 24px",
+      backgroundColor: "#1e293b",
+      color: "#ffffff",
+      borderRadius: "12px",
+      fontFamily: "system-ui, -apple-system, sans-serif",
+      fontSize: "14px",
+      fontWeight: "400",
+      boxShadow: "0 4px 20px rgba(0,0,0,0.3)"
+    }, children: "Message Sent!" })
+  ] });
+};
+
+// src/components/ProductCard/ProductCard.tsx
+import { useState as useState2 } from "react";
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+var ProductCard = ({ title = "Product Title", description = "This is a sample product description.", price = 49.99, image = "https://via.placeholder.com/300", onClick }) => {
+  const [isHovered, setIsHovered] = useState2(false);
+  return /* @__PURE__ */ jsxs4(
+    "div",
+    {
+      style: {
+        width: "300px",
+        borderRadius: "20px",
+        backgroundColor: "#1e293b",
+        border: "1px solid rgba(255,255,255,0.08)",
+        boxShadow: isHovered ? "0 20px 50px rgba(0,0,0,0.5)" : "0 10px 40px rgba(0,0,0,0.4)",
+        overflow: "hidden",
+        transition: "all 0.25s ease",
+        transform: isHovered ? "translateY(-4px) scale(1.01)" : "translateY(0) scale(1)",
+        cursor: "pointer"
+      },
+      onMouseEnter: () => setIsHovered(true),
+      onMouseLeave: () => setIsHovered(false),
+      onClick,
+      children: [
+        /* @__PURE__ */ jsx4(
+          "img",
+          {
+            src: image,
+            alt: title,
+            style: {
+              width: "100%",
+              height: "200px",
+              objectFit: "cover",
+              borderBottom: "1px solid rgba(255,255,255,0.08)"
+            }
+          }
+        ),
+        /* @__PURE__ */ jsxs4("div", { style: { padding: "16px" }, children: [
+          /* @__PURE__ */ jsx4("h3", { style: { margin: "0", color: "#f8fafc", fontSize: "20px", fontWeight: "600" }, children: title }),
+          /* @__PURE__ */ jsx4("p", { style: { margin: "8px 0", color: "#94a3b8", fontSize: "14px" }, children: description }),
+          /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" }, children: [
+            /* @__PURE__ */ jsxs4("span", { style: { color: "#6366f1", fontSize: "18px", fontWeight: "700" }, children: [
+              "$",
+              price.toFixed(2)
+            ] }),
+            /* @__PURE__ */ jsx4(
+              "button",
+              {
+                style: {
+                  backgroundColor: "#6366f1",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "10px",
+                  padding: "8px 16px",
+                  fontSize: "14px",
+                  cursor: "pointer",
+                  transition: "all 0.25s ease"
+                },
+                onMouseEnter: (e) => e.currentTarget.style.backgroundColor = "#7c3aed",
+                onMouseLeave: (e) => e.currentTarget.style.backgroundColor = "#6366f1",
+                children: "Add to Cart"
+              }
+            )
+          ] })
+        ] })
+      ]
+    }
+  );
+};
 export {
   Button,
-  Card
+  Card,
+  ProductCard,
+  ToastButton
 };

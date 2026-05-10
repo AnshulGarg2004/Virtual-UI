@@ -32,4 +32,19 @@ interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"
 }
 declare const Card: React.ForwardRefExoticComponent<CardProps & React.RefAttributes<HTMLDivElement>>;
 
-export { Button, Card };
+type Props$1 = {
+    text?: string;
+    onClick?: () => void;
+};
+declare const ToastButton: React.FC<Props$1>;
+
+type Props = {
+    title?: string;
+    description?: string;
+    price?: number;
+    image?: string;
+    onClick?: () => void;
+};
+declare const ProductCard: React.FC<Props>;
+
+export { Button, Card, ProductCard, ToastButton };
